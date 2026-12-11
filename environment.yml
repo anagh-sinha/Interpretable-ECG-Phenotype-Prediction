@@ -1,0 +1,19 @@
+# Main environment ("ecgpipe"): markers, experiments, figures, notebooks.
+# Create it with setup/setup_env.sh (or: conda env create -p <prefix> -f environment.yml).
+# Versions are the ones the final results were produced with.
+name: ecgpipe
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - numpy=2.2.6
+  - pandas=2.3.3
+  - scipy=1.15.2
+  - scikit-learn=1.7.2
+  - matplotlib=3.10.9
+  - joblib=1.6.0
+  - jupyter
+  - ipykernel
+  - pip
+  - pip:
+      - ecg_plot          # 12-lead plots in notebooks/01_echonext_data_overview.ipynb
+# ECG-FM needs its own environment (older library versions): see setup/setup_ecgfm_env.sh.

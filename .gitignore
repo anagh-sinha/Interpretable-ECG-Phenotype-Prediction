@@ -1,0 +1,31 @@
+# ---- Restricted data (PhysioNet EchoNext data-use agreement): never commit ----
+# The raw EchoNext files and every per-patient table derived from them stay on the cluster.
+data/*
+!data/README.md
+*.npy
+*.npz
+*.csv
+*.parquet
+checkpoints/
+outputs/
+
+# ---- Third-party code cloned by the setup scripts ----
+external/
+
+# ---- Python / Jupyter / LaTeX by-products ----
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+*.aux
+*.log
+*.out
+*.nav
+*.snm
+*.toc
+
+# ---- Batch-job logs and credentials ----
+*.o[0-9]*
+*.e[0-9]*
+.env
+.netrc

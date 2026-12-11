@@ -1,0 +1,15 @@
+#!/bin/bash -l
+# Step 3 as an SCC batch job on one GPU. Submit once per split from the repository root:
+#     qsub -v SPLIT=train jobs/embed_ecgfm.qsub      (then SPLIT=val and SPLIT=test)
+#$ -P ec500wc
+#$ -N ecgfm_emb
+#$ -l gpus=1 -l gpu_c=8.0     # one GPU with compute capability 8.0 or newer (A100, L40S, ...)
+#$ -pe omp 8
+#$ -l h_rt=04:00:00
+#$ -j y
+#$ -o ecgfm_emb_$JOB_ID.log
+module load miniconda
+conda activate ${FAIRSEQ_ENV:-/projectnb/ec500wc/projects/project_team_10/$USER/envs/fairseq}
+cd "$SGE_O_WORKDIR"
+nvidia-smi -L                 # record which GPU the job received
+python -I scripts/03_embed_ecgfm.py --split "${SPLIT:-train}"

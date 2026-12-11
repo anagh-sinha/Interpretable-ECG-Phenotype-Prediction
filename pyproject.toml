@@ -1,0 +1,9 @@
+# Lets "pip install -e ." make the src/ecgpipe package importable everywhere.
+[project]
+name = "ecgpipe"
+version = "1.0.0"
+description = "Interpretable vs. learned ECG features for predicting echocardiography phenotypes (EC 503)"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

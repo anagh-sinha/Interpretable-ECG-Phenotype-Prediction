@@ -1,0 +1,14 @@
+#!/bin/bash -l
+# Step 2 as an SCC batch job (CPU only). Submit from the repository root:
+#     qsub jobs/extract_markers.qsub                 # training split
+#     qsub -v SPLIT=val jobs/extract_markers.qsub    # or val / test
+#$ -P ec500wc                 # project to charge
+#$ -N markers                 # job name shown by qstat
+#$ -pe omp 4                  # 4 CPU cores (the script uses one worker per core)
+#$ -l h_rt=01:00:00           # time limit
+#$ -j y                       # merge error output into the log
+#$ -o markers_$JOB_ID.log
+module load miniconda
+conda activate ${ECGPIPE_ENV:-/projectnb/ec500wc/projects/project_team_10/$USER/envs/ecgpipe}
+cd "$SGE_O_WORKDIR"           # the folder qsub was called from (the repository root)
+python -I scripts/02_extract_markers.py --split "${SPLIT:-train}" --procs "$NSLOTS"

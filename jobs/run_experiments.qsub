@@ -1,0 +1,18 @@
+#!/bin/bash -l
+# Steps 5 and 6 as an SCC batch job (CPU only, scikit-learn). From the repository root:
+#     qsub jobs/run_experiments.qsub
+#     qsub -v PART=ablations jobs/run_experiments.qsub     # run one part only
+#$ -P ec500wc
+#$ -N ecg_experiments
+#$ -pe omp 4
+#$ -l h_rt=04:00:00
+#$ -j y
+#$ -o experiments_$JOB_ID.log
+module load miniconda
+conda activate ${ECGPIPE_ENV:-/projectnb/ec500wc/projects/project_team_10/$USER/envs/ecgpipe}
+cd "$SGE_O_WORKDIR"
+# One thread per numerical library: the parallelism comes from joblib workers instead,
+# so the job does not start 4 x 4 threads on 4 cores.
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -I scripts/05_run_experiments.py --part "${PART:-all}" --jobs "$NSLOTS"
+python -I scripts/06_make_figures.py
